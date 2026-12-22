@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: observabilidad
+    folder: Observabilidad
+    type: file
+    # Por encima de 10 s Grafana revisa el archivo por sondeo: los avisos de
+    # cambios no llegan al contenedor desde Windows
+    updateIntervalSeconds: 30
+    options:
+      path: /etc/grafana/dashboards
