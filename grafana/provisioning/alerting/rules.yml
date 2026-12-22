@@ -29,7 +29,7 @@ groups:
               refId: A
               # Métrica del propio backend: en Docker Desktop, cAdvisor no
               # siempre identifica cada contenedor por su nombre
-              expr: rate(backend_process_cpu_seconds_total{job="backend"}[30s]) * 100
+              expr: rate(backend_process_cpu_seconds_total{job="backend"}[1m]) * 100
               instant: true
           - refId: C
             datasourceUid: __expr__

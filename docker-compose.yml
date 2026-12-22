@@ -54,6 +54,10 @@ services:
   cadvisor:
     image: gcr.io/cadvisor/cadvisor:v0.49.1
     container_name: lab-cadvisor
+    # Mismo ritmo que Prometheus: medir más seguido gasta CPU sin aportar datos
+    command:
+      - "--housekeeping_interval=15s"
+      - "--allow_dynamic_housekeeping=false"
     privileged: true
     volumes:
       - /:/rootfs:ro

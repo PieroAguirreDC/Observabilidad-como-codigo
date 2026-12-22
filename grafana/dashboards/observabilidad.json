@@ -9,7 +9,7 @@
   "schemaVersion": 41,
   "version": 1,
   "editable": true,
-  "refresh": "5s",
+  "refresh": "30s",
   "time": {
     "from": "now-15m",
     "to": "now"
@@ -98,7 +98,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "rate(backend_process_cpu_seconds_total{job=\"backend\"}[30s]) * 100"
+          "expr": "rate(backend_process_cpu_seconds_total{job=\"backend\"}[1m]) * 100"
         }
       ],
       "fieldConfig": {
@@ -254,7 +254,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "rate(backend_process_cpu_seconds_total{job=\"backend\"}[30s]) * 100",
+          "expr": "rate(backend_process_cpu_seconds_total{job=\"backend\"}[1m]) * 100",
           "legendFormat": "backend"
         }
       ],
