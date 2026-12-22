@@ -49,8 +49,8 @@ Los puertos solo son accesibles desde tu equipo.
 ## Clonación
 
 ```bash
-git clone https://github.com/PieroAguirreDC/Observabilidad.git
-cd Observabilidad
+git clone https://github.com/PieroAguirreDC/Observabilidad-como-codigo.git
+cd Observabilidad-como-codigo
 ```
 
 ## Despliegue
