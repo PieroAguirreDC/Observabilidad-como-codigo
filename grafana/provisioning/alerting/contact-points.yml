@@ -1,0 +1,11 @@
+apiVersion: 1
+
+contactPoints:
+  - orgId: 1
+    name: webhook-backend
+    receivers:
+      - uid: webhook-backend
+        type: webhook
+        settings:
+          url: http://backend:3001/alerts
+          httpMethod: POST
