@@ -66,7 +66,7 @@ Para usar otra contraseña, crea un archivo `.env` con `GRAFANA_PASSWORD=tu_cont
 
 ## Probar la alerta
 
-1. Abre el [frontend](http://localhost:8080) y pulsa **Generar carga de CPU (90s)**.
+1. Abre el [frontend](http://localhost:8080) y pulsa **Generar carga de CPU (120s)**.
 2. En el dashboard, el panel **CPU del backend (%)** supera la línea roja del 50 %.
 3. En **Alerting → Alert rules**, la regla `CPU backend > 50%` pasa a *Pending* y, tras 30 segundos por encima del umbral, a *Firing*.
 4. El panel **Alertas recibidas por el backend** muestra el aviso con `alert_status: firing` y, al terminar la carga, otro con `resolved`.
@@ -92,6 +92,8 @@ Conserva los datos de Prometheus y Grafana. Para borrarlos también, usa `docker
 **¿Por qué usar la métrica del propio backend?** En Docker Desktop, cAdvisor solo entrega el total de todos los contenedores, sin sus nombres. La métrica `backend_process_cpu_seconds_total`, que publica la propia aplicación, mide solo el backend.
 
 **¿Qué diferencia hay entre *evaluation interval* y *pending period*?** El primero es cada cuánto se revisa la condición (10 s). El segundo es cuánto debe mantenerse antes de avisar (30 s), lo que evita alertas por picos breves.
+
+**¿Por qué recoger métricas cada 15 segundos?** Da detalle suficiente para este laboratorio y consume menos CPU que hacerlo cada 5. La alerta calcula la CPU sobre el último minuto para contar con varias muestras.
 
 ## Estructura
 
