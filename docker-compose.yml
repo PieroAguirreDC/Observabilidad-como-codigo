@@ -12,7 +12,7 @@ services:
     build: ./apps/backend
     container_name: lab-backend
     ports:
-      - "3001:3001"
+      - "127.0.0.1:3001:3001"
     restart: unless-stopped
 
   frontend:
@@ -21,7 +21,7 @@ services:
     environment:
       - BACKEND_URL=http://backend:3001
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
     depends_on:
       - backend
     restart: unless-stopped
@@ -36,7 +36,7 @@ services:
       - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - prometheus-data:/prometheus
     ports:
-      - "9090:9090"
+      - "127.0.0.1:9090:9090"
     restart: unless-stopped
 
   node-exporter:
@@ -44,11 +44,11 @@ services:
     container_name: lab-node-exporter
     command:
       - "--path.rootfs=/host"
-    # pid: host
+    pid: host
     volumes:
-      - /run/desktop/mnt/host/c:/host:ro
+      - /:/host:ro
     ports:
-      - "9100:9100"
+      - "127.0.0.1:9100:9100"
     restart: unless-stopped
 
   cadvisor:
@@ -64,7 +64,7 @@ services:
     devices:
       - /dev/kmsg
     ports:
-      - "8081:8080"
+      - "127.0.0.1:8081:8080"
     restart: unless-stopped
 
   # ----------------------------- Logs -----------------------------
@@ -75,7 +75,7 @@ services:
     volumes:
       - ./loki/loki-config.yaml:/etc/loki/loki-config.yaml:ro
     ports:
-      - "3100:3100"
+      - "127.0.0.1:3100:3100"
     restart: unless-stopped
 
   alloy:
@@ -89,7 +89,7 @@ services:
       - ./alloy/config.alloy:/etc/alloy/config.alloy:ro
       - /var/run/docker.sock:/var/run/docker.sock:ro
     ports:
-      - "12345:12345"
+      - "127.0.0.1:12345:12345"
     depends_on:
       - loki
     restart: unless-stopped
@@ -100,13 +100,14 @@ services:
     container_name: lab-grafana
     environment:
       - GF_SECURITY_ADMIN_USER=admin
-      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PASSWORD:-admin}
       - GF_USERS_DEFAULT_THEME=light
     volumes:
       - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/etc/grafana/dashboards:ro
       - grafana-data:/var/lib/grafana
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"
     depends_on:
       - prometheus
       - loki
