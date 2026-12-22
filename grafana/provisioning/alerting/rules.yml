@@ -1,0 +1,43 @@
+apiVersion: 1
+
+groups:
+  - orgId: 1
+    name: aplicacion
+    folder: Observabilidad
+    interval: 10s
+    rules:
+      - uid: cpu-backend-alta
+        title: CPU backend > 50%
+        condition: C
+        # Tiempo que debe mantenerse la condición antes de avisar
+        for: 30s
+        noDataState: OK
+        execErrState: Error
+        labels:
+          severity: warning
+        annotations:
+          summary: El backend usa más del 50 % de un núcleo de CPU
+        dashboardUid: observabilidad
+        panelId: 5
+        data:
+          - refId: A
+            relativeTimeRange:
+              from: 600
+              to: 0
+            datasourceUid: prometheus
+            model:
+              refId: A
+              # Métrica del propio backend: en Docker Desktop, cAdvisor no
+              # siempre identifica cada contenedor por su nombre
+              expr: rate(backend_process_cpu_seconds_total{job="backend"}[1m]) * 100
+              instant: true
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: A
+              conditions:
+                - evaluator:
+                    type: gt
+                    params: [50]

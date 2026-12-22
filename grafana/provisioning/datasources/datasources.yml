@@ -8,7 +8,7 @@ datasources:
     uid: prometheus
     isDefault: true
     jsonData:
-      timeInterval: 5s
+      timeInterval: 15s
 
   - name: Loki
     type: loki

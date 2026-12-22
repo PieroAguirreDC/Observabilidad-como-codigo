@@ -68,7 +68,7 @@ const PAGE = `<!doctype html>
   <h1>Hello World · Laboratorio de Observabilidad</h1>
   <p class="hint">Cada acción genera métricas (Prometheus) y logs (Loki) que verás en Grafana.</p>
   <button onclick="hello()">Saludar (API)</button>
-  <button onclick="load()">Generar carga de CPU (30s)</button>
+  <button onclick="load()">Generar carga de CPU (120s)</button>
   <pre id="out">Listo.</pre>
   <script>
     async function hello() {
@@ -76,7 +76,7 @@ const PAGE = `<!doctype html>
       document.getElementById('out').textContent = JSON.stringify(await r.json(), null, 2);
     }
     async function load() {
-      const r = await fetch('/api/load?seconds=30');
+      const r = await fetch('/api/load?seconds=120');
       document.getElementById('out').textContent =
         JSON.stringify(await r.json(), null, 2) +
         '\\n\\nObserva el panel de CPU en Grafana: debería superar el 50%.';
